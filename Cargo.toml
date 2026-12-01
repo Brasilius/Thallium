@@ -11,3 +11,5 @@ thiserror = "2.0.21"
 sqlx = { version = "0.9.1", features = ["runtime-tokio", "postgres", "uuid", "chrono", "json"] }
 flate2 = "1.1.11"
 fastnbt = "2.6.3"
+chrono = { version = "0.4.45", features = ["serde"] }
+uuid = { version = "1.29.3", features = ["serde"] }
