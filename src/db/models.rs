@@ -198,10 +198,7 @@ pub enum ModelValidationError {
     /// A nested item used a top-level-only `SlotRange`.
     ExpectedNestedSlotRange { slot_range: SlotRange },
     /// Two items inside the same container claimed the same slot index.
-    DuplicateSlot {
-        slot_range: SlotRange,
-        slot: i16,
-    },
+    DuplicateSlot { slot_range: SlotRange, slot: i16 },
     /// Two components on the same item shared the same `component_key`.
     DuplicateComponentKey { component_key: String },
     /// Nested container depth exceeded the configured limit.
@@ -223,10 +220,16 @@ impl fmt::Display for ModelValidationError {
                 write!(f, "slot {slot:?} is invalid for slot_range '{slot_range}'")
             }
             Self::ExpectedTopLevelSlotRange { slot_range } => {
-                write!(f, "top-level item cannot use nested slot_range '{slot_range}'")
+                write!(
+                    f,
+                    "top-level item cannot use nested slot_range '{slot_range}'"
+                )
             }
             Self::ExpectedNestedSlotRange { slot_range } => {
-                write!(f, "nested item cannot use top-level slot_range '{slot_range}'")
+                write!(
+                    f,
+                    "nested item cannot use top-level slot_range '{slot_range}'"
+                )
             }
             Self::DuplicateSlot { slot_range, slot } => {
                 write!(f, "duplicate slot {slot} in slot_range '{slot_range}'")
@@ -235,7 +238,10 @@ impl fmt::Display for ModelValidationError {
                 write!(f, "duplicate component_key '{component_key}'")
             }
             Self::MaxDepthExceeded { depth, max_depth } => {
-                write!(f, "container nesting depth {depth} exceeds max_depth {max_depth}")
+                write!(
+                    f,
+                    "container nesting depth {depth} exceeds max_depth {max_depth}"
+                )
             }
             Self::InvertedTimeRange => {
                 f.write_str("captured_after must be less than or equal to captured_before")
@@ -655,7 +661,10 @@ mod tests {
 
     #[test]
     fn slot_range_parses_case_insensitively_and_validates_slots() {
-        assert_eq!(SlotRange::from_str("  Ender_Chest "), Ok(SlotRange::EnderChest));
+        assert_eq!(
+            SlotRange::from_str("  Ender_Chest "),
+            Ok(SlotRange::EnderChest)
+        );
         assert!(SlotRange::from_str("unknown").is_err());
 
         assert!(SlotRange::Hotbar.is_valid_slot(Some(0)));
@@ -676,10 +685,22 @@ mod tests {
         assert!(SlotRange::Bundle.is_valid_slot(None));
         assert!(!SlotRange::Bundle.is_valid_slot(Some(0)));
 
-        assert_eq!(SlotRange::from_player_inventory_slot(0), Some(SlotRange::Hotbar));
-        assert_eq!(SlotRange::from_player_inventory_slot(9), Some(SlotRange::Main));
-        assert_eq!(SlotRange::from_player_inventory_slot(103), Some(SlotRange::Armor));
-        assert_eq!(SlotRange::from_player_inventory_slot(-106), Some(SlotRange::Offhand));
+        assert_eq!(
+            SlotRange::from_player_inventory_slot(0),
+            Some(SlotRange::Hotbar)
+        );
+        assert_eq!(
+            SlotRange::from_player_inventory_slot(9),
+            Some(SlotRange::Main)
+        );
+        assert_eq!(
+            SlotRange::from_player_inventory_slot(103),
+            Some(SlotRange::Armor)
+        );
+        assert_eq!(
+            SlotRange::from_player_inventory_slot(-106),
+            Some(SlotRange::Offhand)
+        );
         assert_eq!(SlotRange::from_player_inventory_slot(50), None);
     }
 
